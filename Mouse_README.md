@@ -91,7 +91,6 @@ watcher.setCallback([](const MouseWatcher::MouseEvent& event) {
 
 ## 相关模块
 
-- [DisplayManager]() - 显示管理器
 - [Utils 模块](Utils_README) - 通用工具
 
 ## 参考资料

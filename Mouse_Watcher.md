@@ -617,7 +617,6 @@ if (watcher.getMappedPosition(mapped_x, mapped_y)) {
 ## 相关文档
 
 - [DeviceController](DRM_DeviceController) - DRM 设备控制器
-- [DisplayManager]() - 显示管理器
 - [Mouse 模块总览](Mouse_README)
 
 ---
