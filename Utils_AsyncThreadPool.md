@@ -420,9 +420,9 @@ if (future.wait_for(std::chrono::milliseconds(500)) == std::future_status::ready
 
 ## 相关文档
 
-- [ConcurrentQueue](./concurrentqueue_wiki.md) - 无锁队列
-- [ThreadUtils](./threadutils_wiki.md) - 线程工具
-- [Utils 模块总览](./README.md)
+- [ConcurrentQueue](./concurrentqueue_wiki) - 无锁队列
+- [ThreadUtils](./threadutils_wiki) - 线程工具
+- [Utils 模块总览](./README)
 
 ---
 

@@ -506,9 +506,9 @@ bool success = queue.enqueue(std::move(frame));  // 返回 false
 
 ## 相关文档
 
-- [ConcurrentQueue](./concurrentqueue_wiki.md) - 并发队列
-- [OrderedQueue](./orderedqueue_wiki.md) - 有序队列
-- [Utils 模块总览](./README.md)
+- [ConcurrentQueue](./concurrentqueue_wiki) - 并发队列
+- [OrderedQueue](./orderedqueue_wiki) - 有序队列
+- [Utils 模块总览](./README)
 
 ---
 

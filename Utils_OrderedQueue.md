@@ -483,9 +483,9 @@ for (auto& t : producers) t.join();
 
 ## 相关文档
 
-- [SafeQueue](./safequeue_wiki.md) - 安全队列
-- [ConcurrentQueue](./concurrentqueue_wiki.md) - 并发队列
-- [Utils 模块总览](./README.md)
+- [SafeQueue](./safequeue_wiki) - 安全队列
+- [ConcurrentQueue](./concurrentqueue_wiki) - 并发队列
+- [Utils 模块总览](./README)
 
 ---
 

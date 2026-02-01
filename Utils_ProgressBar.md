@@ -309,8 +309,8 @@ pm.done(bar);
 
 ## 相关文档
 
-- [AsyncThreadPool](./asyncthreadpool_wiki.md) - 异步线程池
-- [Utils 模块总览](./README.md)
+- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
+- [Utils 模块总览](./README)
 
 ---
 

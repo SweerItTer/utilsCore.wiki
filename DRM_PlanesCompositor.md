@@ -404,10 +404,10 @@ void DisplayManager::Impl::mainLoop() {
 
 ## 相关文档
 
-- [DeviceController](./devicecontroller_wiki.md) - DRM 设备控制器
-- [DrmLayer](./drmlayer_wiki.md) - DRM 图层管理
-- [FenceWatcher](.Utils_READMEfencewatcher_wiki.md) - Fence 监控
-- [DRM 模块总览](./README.md)
+- [DeviceController](./devicecontroller_wiki) - DRM 设备控制器
+- [DrmLayer](./drmlayer_wiki) - DRM 图层管理
+- [FenceWatcher](.Utils_READMEfencewatcher_wiki) - Fence 监控
+- [DRM 模块总览](./README)
 
 ---
 

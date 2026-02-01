@@ -173,6 +173,6 @@ public:
 
 ## 相关文档
 
-- [Frame](.V4L2_READMEframe_wiki.md) - 帧数据接口
-- [ConcurrentQueue](./concurrentqueue_wiki.md) - 并发队列
-- [Utils 模块总览](./README.md)
+- [Frame](.V4L2_READMEframe_wiki) - 帧数据接口
+- [ConcurrentQueue](./concurrentqueue_wiki) - 并发队列
+- [Utils 模块总览](./README)

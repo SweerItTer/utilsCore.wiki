@@ -307,10 +307,10 @@ watcher.shutdown();
 
 ## 相关文档
 
-- [DrmLayer](.DRM_READMEdrmlayer_wiki.md) - DRM 图层
-- [RgaProcessor](.RGA_READMErgaprocessor_wiki.md) - RGA 处理器
-- [PlanesCompositor](.DRM_READMEplanescompositor_wiki.md) - Plane 组合器
-- [Utils 模块总览](./README.md)
+- [DrmLayer](.DRM_READMEdrmlayer_wiki) - DRM 图层
+- [RgaProcessor](.RGA_READMErgaprocessor_wiki) - RGA 处理器
+- [PlanesCompositor](.DRM_READMEplanescompositor_wiki) - Plane 组合器
+- [Utils 模块总览](./README)
 
 ---
 

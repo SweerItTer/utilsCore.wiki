@@ -309,9 +309,9 @@ if (ioctl(fd, VIDIOC_QUERYCAP, &cap) < 0) {
 
 ## 相关文档
 
-- [CameraController](./cameracontroller_wiki.md) - 摄像头控制器
-- [Frame](./frame_wiki.md) - 帧数据接口
-- [V4L2 模块总览](./README.md)
+- [CameraController](./cameracontroller_wiki) - 摄像头控制器
+- [Frame](./frame_wiki) - 帧数据接口
+- [V4L2 模块总览](./README)
 
 ---
 

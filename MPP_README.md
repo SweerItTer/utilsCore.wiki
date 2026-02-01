@@ -10,23 +10,23 @@ MPP 模块提供 Rockchip MPP（Media Process Platform）的封装，支持视�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `EncoderContext` | [encodercontext_wiki.md](./encodercontext_wiki.md) | 编码器上下文（未完成） |
-| `EncoderCore` | [encodercore_wiki.md](./encodercore_wiki.md) | 编码器核心（未完成） |
-| `JpegEncoder` | [jpegencoder_wiki.md](./jpegencoder_wiki.md) | JPEG 编码器 |
-| `StreamWriter` | [streamwriter_wiki.md](./streamwriter_wiki.md) | 流写入器（未完成） |
+| `EncoderContext` | [encodercontext_wiki.md](./encodercontext_wiki) | 编码器上下文（未完成） |
+| `EncoderCore` | [encodercore_wiki.md](./encodercore_wiki) | 编码器核心（未完成） |
+| `JpegEncoder` | [jpegencoder_wiki.md](./jpegencoder_wiki) | JPEG 编码器 |
+| `StreamWriter` | [streamwriter_wiki.md](./streamwriter_wiki) | 流写入器（未完成） |
 
 ### 资源管理
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `MppResourceGuard` | [mppresourceguard_wiki.md](./mppresourceguard_wiki.md) | 资源管理（未完成） |
+| `MppResourceGuard` | [mppresourceguard_wiki.md](./mppresourceguard_wiki) | 资源管理（未完成） |
 
 ### 工具类
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `FileTools` | [filetools_wiki.md](./filetools_wiki.md) | 文件工具（未完成） |
-| `FormatTool` | [formattool_wiki.md](./formattool_wiki.md) | 格式工具（未完成） |
+| `FileTools` | [filetools_wiki.md](./filetools_wiki) | 文件工具（未完成） |
+| `FormatTool` | [formattool_wiki.md](./formattool_wiki) | 格式工具（未完成） |
 
 ## 功能特性
 
@@ -125,9 +125,9 @@ YUV 数据 → MPP 编码器 → 编码数据 → 文件/网络
 
 ## 相关模块
 
-- [V4L2 模块](.V4L2_READMEREADME.md) - V4L2 设备采集
-- [RGA 模块](.RGA_READMEREADME.md) - RGA 图像处理
-- [DMA 模块](.DMA_READMEREADME.md) - DMA-BUF 管理
+- [V4L2 模块](.V4L2_READMEREADME) - V4L2 设备采集
+- [RGA 模块](.RGA_READMEREADME) - RGA 图像处理
+- [DMA 模块](.DMA_READMEREADME) - DMA-BUF 管理
 
 ## 参考资料
 

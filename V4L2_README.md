@@ -10,15 +10,15 @@ V4L2 模块提供 Linux Video4Linux2 设备的封装，支持相机采集、参�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `CameraController` | [cameracontroller_wiki.md](./cameracontroller_wiki.md) | V4L2 摄像头控制器 |
-| `Frame` | [frame_wiki.md](./frame_wiki.md) | 帧数据接口 |
-| `V4L2Exception` | [v4l2exception_wiki.md](./v4l2exception_wiki.md) | V4L2 异常类 |
+| `CameraController` | [cameracontroller_wiki.md](./cameracontroller_wiki) | V4L2 摄像头控制器 |
+| `Frame` | [frame_wiki.md](./frame_wiki) | 帧数据接口 |
+| `V4L2Exception` | [v4l2exception_wiki.md](./v4l2exception_wiki) | V4L2 异常类 |
 
 ### 工具类
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `FormatTool` | [formattool_wiki.md](./formattool_wiki.md) | V4L2 格式工具 |
+| `FormatTool` | [formattool_wiki.md](./formattool_wiki) | V4L2 格式工具 |
 
 ## 功能特性
 
@@ -140,9 +140,9 @@ param_control.setControl(V4L2_CID_CONTRAST, 64);
 
 ## 相关模块
 
-- [V4L2 参数模块](.V4L2Param_READMEREADME.md) - V4L2 参数控制
-- [DMA 模块](.DMA_READMEREADME.md) - DMA-BUF 管理
-- [RGA 模块](.RGA_READMEREADME.md) - RGA 图像处理
+- [V4L2 参数模块](.V4L2Param_READMEREADME) - V4L2 参数控制
+- [DMA 模块](.DMA_READMEREADME) - DMA-BUF 管理
+- [RGA 模块](.RGA_READMEREADME) - RGA 图像处理
 
 ## 参考资料
 

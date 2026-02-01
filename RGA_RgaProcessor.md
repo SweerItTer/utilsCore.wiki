@@ -508,11 +508,11 @@ if (index >= 0) {
 
 ## 相关文档
 
-- [RgaConverter](./rgaconverter_wiki.md) - RGA 格式转换
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki.md) - DMA-BUF 缓冲区
-- [AsyncThreadPool](./asyncthreadpool_wiki.md) - 异步线程池
-- [ThreadPauser](./threadpauser_wiki.md) - 线程暂停控制
-- [RGA 模块总览](.RGA_READMEREADME.md)
+- [RgaConverter](./rgaconverter_wiki) - RGA 格式转换
+- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
+- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
+- [ThreadPauser](./threadpauser_wiki) - 线程暂停控制
+- [RGA 模块总览](.RGA_READMEREADME)
 
 ---
 

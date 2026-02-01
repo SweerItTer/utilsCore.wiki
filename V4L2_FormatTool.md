@@ -201,9 +201,9 @@ if (it != FormatTool::formatPlaneMap.end()) {
 
 ## 相关文档
 
-- [CameraController](./cameracontroller_wiki.md) - 相机控制器
-- [Frame](./frame_wiki.md) - 帧数据
-- [V4L2 模块总览](./README.md)
+- [CameraController](./cameracontroller_wiki) - 相机控制器
+- [Frame](./frame_wiki) - 帧数据
+- [V4L2 模块总览](./README)
 
 ---
 

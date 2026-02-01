@@ -135,7 +135,7 @@
 
 ### 系统监控模块
 
-- **[cpuMonitor_wiki.md](Sys_READMEcpumonitor_wiki.md)** - CPU 监控
+- **[cpuMonitor_wiki.md](Sys_READMEcpumonitor_wiki)** - CPU 监控
 - **[MemoryMonitor](Sys_MemoryMonitor)** - 内存监控
 - **[Base](Sys_Base)** - 基础工具
 - **[README](Sys_README)** - 系统监控模块总览

@@ -10,9 +10,9 @@ Sys 模块提供系统监控功能，包括 CPU 使用率、内存使用率等�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `CpuMonitor` | [cpumonitor_wiki.md](./cpumonitor_wiki.md) | CPU 监控 |
-| `MemoryMonitor` | [memorymonitor_wiki.md](./memorymonitor_wiki.md) | 内存监控（未完成） |
-| `Base` | [base_wiki.md](./base_wiki.md) | 基础工具函数（未完成） |
+| `CpuMonitor` | [cpumonitor_wiki.md](./cpumonitor_wiki) | CPU 监控 |
+| `MemoryMonitor` | [memorymonitor_wiki.md](./memorymonitor_wiki) | 内存监控（未完成） |
+| `Base` | [base_wiki.md](./base_wiki) | 基础工具函数（未完成） |
 
 ## 功能特性
 
@@ -83,7 +83,7 @@ printf("Available: %.2f GB\n", mem_info.available / 1024.0 / 1024.0 / 1024.0);
 
 ## 相关模块
 
-- [Utils 模块](.Utils_READMEREADME.md) - 通用工具
+- [Utils 模块](.Utils_READMEREADME) - 通用工具
 
 ## 参考资料
 

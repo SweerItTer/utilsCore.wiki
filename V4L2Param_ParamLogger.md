@@ -189,6 +189,6 @@ ParamLogger::setEnabled(true);
 
 ## 相关文档
 
-- [ParamControl](./paramcontrol_wiki.md) - 参数控制
-- [ParamProcessor](./paramprocessor_wiki.md) - 参数处理器
-- [V4L2 参数模块总览](./README.md)
+- [ParamControl](./paramcontrol_wiki) - 参数控制
+- [ParamProcessor](./paramprocessor_wiki) - 参数处理器
+- [V4L2 参数模块总览](./README)

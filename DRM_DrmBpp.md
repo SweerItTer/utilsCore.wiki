@@ -286,10 +286,10 @@ printf("DRM format: 0x%x\n", drm_fmt);
 
 ## 相关文档
 
-- [DrmLayer](./drmlayer_wiki.md) - DRM 图层
-- [PlanesCompositor](./planescompositor_wiki.md) - 平面合成器
-- [RGA FormatTool](.RGA_READMEformattool_wiki.md) - RGA 格式工具
-- [DRM 模块总览](./README.md)
+- [DrmLayer](./drmlayer_wiki) - DRM 图层
+- [PlanesCompositor](./planescompositor_wiki) - 平面合成器
+- [RGA FormatTool](.RGA_READMEformattool_wiki) - RGA 格式工具
+- [DRM 模块总览](./README)
 
 ## 参考资料
 

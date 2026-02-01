@@ -360,9 +360,9 @@ t1.join();
 
 ## 相关文档
 
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki.md) - DMA-BUF 缓冲区
-- [Frame](.V4L2_READMEframe_wiki.md) - 帧数据接口
-- [Utils 模块总览](./README.md)
+- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
+- [Frame](.V4L2_READMEframe_wiki) - 帧数据接口
+- [Utils 模块总览](./README)
 
 ---
 

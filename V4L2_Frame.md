@@ -501,11 +501,11 @@ camera.setFrameCallback([](FramePtr frame) {
 
 ## 相关文档
 
-- [CameraController](./cameracontroller_wiki.md) - 摄像头控制器
-- [FormatTool](./formattool_wiki.md) - 格式工具
-- [SharedBufferState](.Utils_READMEsharedbufferstate_wiki.md) - 共享缓冲区状态
-- [FixedSizePool](.Utils_READMEfixedsizepool_wiki.md) - 固定大小内存池
-- [V4L2 模块总览](./README.md)
+- [CameraController](./cameracontroller_wiki) - 摄像头控制器
+- [FormatTool](./formattool_wiki) - 格式工具
+- [SharedBufferState](.Utils_READMEsharedbufferstate_wiki) - 共享缓冲区状态
+- [FixedSizePool](.Utils_READMEfixedsizepool_wiki) - 固定大小内存池
+- [V4L2 模块总览](./README)
 
 ---
 

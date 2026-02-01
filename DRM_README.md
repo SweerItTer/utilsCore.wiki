@@ -10,15 +10,15 @@ DRM 模块提供 Linux DRM（Direct Rendering Manager）设备的封装，支持
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `DeviceController` | [devicecontroller_wiki.md](./devicecontroller_wiki.md) | DRM 设备控制器 |
-| `DrmLayer` | [drmlayer_wiki.md](./drmlayer_wiki.md) | DRM 图层（未完成） |
-| `PlanesCompositor` | [planescompositor_wiki.md](./planescompositor_wiki.md) | 图层组合器 |
+| `DeviceController` | [devicecontroller_wiki.md](./devicecontroller_wiki) | DRM 设备控制器 |
+| `DrmLayer` | [drmlayer_wiki.md](./drmlayer_wiki) | DRM 图层（未完成） |
+| `PlanesCompositor` | [planescompositor_wiki.md](./planescompositor_wiki) | 图层组合器 |
 
 ### 工具类
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `DrmBpp` | [drmbpp_wiki.md](./drmbpp_wiki.md) | DRM 格式和BPP（未完成） |
+| `DrmBpp` | [drmbpp_wiki.md](./drmbpp_wiki) | DRM 格式和BPP（未完成） |
 
 ## 功能特性
 
@@ -192,9 +192,9 @@ DMA-BUF → Plane → CRTC → Connector → 显示器
 
 ## 相关模块
 
-- [V4L2 模块](.V4L2_READMEREADME.md) - V4L2 设备采集
-- [RGA 模块](.RGA_READMEREADME.md) - RGA 图像处理
-- [DMA 模块](.DMA_READMEREADME.md) - DMA-BUF 管理
+- [V4L2 模块](.V4L2_READMEREADME) - V4L2 设备采集
+- [RGA 模块](.RGA_READMEREADME) - RGA 图像处理
+- [DMA 模块](.DMA_READMEREADME) - DMA-BUF 管理
 
 ## 参考资料
 

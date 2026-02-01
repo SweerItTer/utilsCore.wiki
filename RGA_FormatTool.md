@@ -321,10 +321,10 @@ if (rga_fmt == -1) {
 
 ## 相关文档
 
-- [RgaConverter](./rgaconverter_wiki.md) - RGA 转换器
-- [RgaProcessor](./rgaprocessor_wiki.md) - RGA 处理器
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki.md) - DMA-BUF 缓冲区
-- [RGA 模块总览](./README.md)
+- [RgaConverter](./rgaconverter_wiki) - RGA 转换器
+- [RgaProcessor](./rgaprocessor_wiki) - RGA 处理器
+- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
+- [RGA 模块总览](./README)
 
 ---
 

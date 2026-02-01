@@ -477,10 +477,10 @@ camera.start();
 
 ## 相关文档
 
-- [Frame](./frame_wiki.md) - 帧数据接口
-- [FormatTool](./formattool_wiki.md) - V4L2 格式工具
-- [SharedBufferState](.Utils_READMEsharedbufferstate_wiki.md) - 共享缓冲区状态
-- [V4L2 模块总览](./README.md)
+- [Frame](./frame_wiki) - 帧数据接口
+- [FormatTool](./formattool_wiki) - V4L2 格式工具
+- [SharedBufferState](.Utils_READMEsharedbufferstate_wiki) - 共享缓冲区状态
+- [V4L2 模块总览](./README)
 
 ---
 

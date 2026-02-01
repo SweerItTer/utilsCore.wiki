@@ -10,9 +10,9 @@ V4L2 参数模块提供 V4L2 设备参数的查询、设置和控制功能，支
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `ParamControl` | [paramcontrol_wiki.md](./paramcontrol_wiki.md) | V4L2 参数控制器 |
-| `ParamProcessor` | [paramprocessor_wiki.md](./paramprocessor_wiki.md) | 参数处理器（未完成） |
-| `ParamLogger` | [paramlogger_wiki.md](./paramlogger_wiki.md) | 参数日志（未完成） |
+| `ParamControl` | [paramcontrol_wiki.md](./paramcontrol_wiki) | V4L2 参数控制器 |
+| `ParamProcessor` | [paramprocessor_wiki.md](./paramprocessor_wiki) | 参数处理器（未完成） |
+| `ParamLogger` | [paramlogger_wiki.md](./paramlogger_wiki) | 参数日志（未完成） |
 
 ## 功能特性
 
@@ -138,8 +138,8 @@ for (auto id : changed_ids) {
 
 ## 相关模块
 
-- [V4L2 模块](.V4L2_READMEREADME.md) - V4L2 设备采集
-- [CameraController](.V4L2_READMEcameracontroller_wiki.md) - 摄像头控制器
+- [V4L2 模块](.V4L2_READMEREADME) - V4L2 设备采集
+- [CameraController](.V4L2_READMEcameracontroller_wiki) - 摄像头控制器
 
 ## 参考资料
 

@@ -10,7 +10,7 @@ Mouse 模块提供 Linux 输入设备的鼠标事件监控功能，支持鼠标�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `MouseWatcher` | [watcher_wiki.md](./watcher_wiki.md) | 鼠标事件监控器 |
+| `MouseWatcher` | [watcher_wiki.md](./watcher_wiki) | 鼠标事件监控器 |
 
 ## 功能特性
 
@@ -92,7 +92,7 @@ watcher.setCallback([](const MouseWatcher::MouseEvent& event) {
 ## 相关模块
 
 - [DisplayManager]() - 显示管理器
-- [Utils 模块](.Utils_READMEREADME.md) - 通用工具
+- [Utils 模块](.Utils_READMEREADME) - 通用工具
 
 ## 参考资料
 
