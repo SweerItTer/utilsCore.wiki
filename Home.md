@@ -4,24 +4,24 @@
 
 ## 📖 完整 API 文档
 
-详细的 API 文档位于 **[API_WIKI/](./API_WIKI/)** 目录，包含每个模块的完整 API 说明、使用例程和所有权规则。
+详细的 API 文档位于 **[API_Index](API_Index)**，包含每个模块的完整 API 说明、使用例程和所有权规则。
 
 ### 文档导航
 
-- **[API_WIKI/README.md](./API_WIKI/README.md)** - 总索引和快速导航
+- **[API_Index](API_Index)** - 总索引和快速导航
 
 #### 按模块浏览
 
 | 模块 | 详细文档 |
 |------|---------|
-| **DMA** | [DmaBuffer 文档](./API_WIKI/dma/dmabuffer_wiki.md) |
-| **DRM** | [DRM 模块总览](./API_WIKI/drm/README.md)<br>[DeviceController](./API_WIKI/drm/devicecontroller_wiki.md)<br>[DrmLayer](./API_WIKI/drm/drmlayer_wiki.md)<br>[PlanesCompositor](./API_WIKI/drm/planescompositor_wiki.md)<br>[DrmBpp](./API_WIKI/drm/drmbpp_wiki.md) |
-| **V4L2** | [V4L2 模块总览](./API_WIKI/v4l2/README.md)<br>[CameraController](./API_WIKI/v4l2/cameracontroller_wiki.md)<br>[Frame](./API_WIKI/v4l2/frame_wiki.md) |
-| **V4L2 参数** | [参数模块总览](./API_WIKI/v4l2param/README.md)<br>[ParamControl](./API_WIKI/v4l2param/paramcontrol_wiki.md)<br>[ParamProcessor](./API_WIKI/v4l2param/paramprocessor_wiki.md) |
-| **RGA** | [RGA 模块总览](./API_WIKI/rga/README.md)<br>[RgaConverter](./API_WIKI/rga/rgaconverter_wiki.md)<br>[RgaProcessor](./API_WIKI/rga/rgaprocessor_wiki.md) |
-| **MPP** | [MPP 模块总览](./API_WIKI/mpp/README.md)<br>[EncoderCore](./API_WIKI/mpp/encodercore_wiki.md)<br>[JpegEncoder](./API_WIKI/mpp/jpegencoder_wiki.md)<br>[StreamWriter](./API_WIKI/mpp/streamwriter_wiki.md) |
-| **系统监控** | [系统监控总览](./API_WIKI/sys/README.md)<br>[CpuMonitor](./API_WIKI/sys/cpuMonitor_wiki.md)<br>[MemoryMonitor](./API_WIKI/sys/memoryMonitor_wiki.md) |
-| **通用工具** | [通用工具总览](./API_WIKI/utils/README.md)<br>[asyncThreadPool](./API_WIKI/utils/asyncthreadpool_wiki.md)<br>[ThreadPauser](./API_WIKI/utils/threadpauser_wiki.md)<br>[FenceWatcher](./API_WIKI/utils/fencewatcher_wiki.md)<br>[UdevMonitor](./API_WIKI/utils/udevmonitor_wiki.md) |
+| **DMA** | [DmaBuffer 文档](DMA_DmaBuffer) |
+| **DRM** | [DRM 模块总览](DRM_README)<br>[DeviceController](DRM_DeviceController)<br>[DrmLayer](DRM_DrmLayer)<br>[PlanesCompositor](DRM_PlanesCompositor)<br>[DrmBpp](DRM_DrmBpp) |
+| **V4L2** | [V4L2 模块总览](V4L2_README)<br>[CameraController](V4L2_CameraController)<br>[Frame](V4L2_Frame) |
+| **V4L2 参数** | [参数模块总览](V4L2Param_README)<br>[ParamControl](V4L2Param_ParamControl)<br>[ParamProcessor](V4L2Param_ParamProcessor) |
+| **RGA** | [RGA 模块总览](RGA_README)<br>[RgaConverter](RGA_RgaConverter)<br>[RgaProcessor](RGA_RgaProcessor) |
+| **MPP** | [MPP 模块总览](MPP_README)<br>[EncoderCore](MPP_EncoderCore)<br>[JpegEncoder](MPP_JpegEncoder)<br>[StreamWriter](MPP_StreamWriter) |
+| **系统监控** | [系统监控总览](Sys_README)<br>[CpuMonitor](Sys_CpuMonitor)<br>[MemoryMonitor](Sys_MemoryMonitor) |
+| **通用工具** | [通用工具总览](Utils_README)<br>[asyncThreadPool](Utils_AsyncThreadPool)<br>[ThreadPauser](Utils_ThreadPauser)<br>[FenceWatcher](Utils_FenceWatcher)<br>[UdevMonitor](Utils_UdevMonitor) |
 
 ---
 
