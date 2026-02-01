@@ -387,10 +387,10 @@ mpp_frame_deinit(&frame);
 
 ## 相关文档
 
-- [EncoderContext](./encodercontext_wiki) - 编码器上下文
-- [EncoderCore](./encodercore_wiki) - 编码核心
-- [JpegEncoder](./jpegencoder_wiki) - JPEG 编码器
-- [MPP 模块总览](./README)
+- [EncoderContext](MPP_EncoderContext) - 编码器上下文
+- [EncoderCore](MPP_EncoderCore) - 编码核心
+- [JpegEncoder](MPP_JpegEncoder) - JPEG 编码器
+- [MPP 模块总览](MPP_README)
 
 ---
 

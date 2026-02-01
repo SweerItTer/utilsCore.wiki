@@ -321,9 +321,9 @@ std::thread processor([&]() {
 
 ## 相关文档
 
-- [DeviceController](.DRM_READMEdevicecontroller_wiki) - DRM 设备控制器
-- [CameraController](.V4L2_READMEcameracontroller_wiki) - 摄像头控制器
-- [Utils 模块总览](./README)
+- [DeviceController](DRM_DeviceController) - DRM 设备控制器
+- [CameraController](V4L2_CameraController) - 摄像头控制器
+- [Utils 模块总览](Utils_README)
 
 ---
 

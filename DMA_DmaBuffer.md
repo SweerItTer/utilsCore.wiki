@@ -593,7 +593,7 @@ for (auto& t : threads) {
 
 ## 相关文档
 
-- [DRM 模块](.DRM_READMEREADME) - DRM 显示管理
-- [V4L2 模块](.V4L2_READMEREADME) - 摄像头采集
-- [RGA 模块](.RGA_READMEREADME) - 图像处理
-- [SharedBufferState](.Utils_READMEsharedbufferstate_wiki) - 共享缓冲区状态
+- [DRM 模块](DRM_README) - DRM 显示管理
+- [V4L2 模块](V4L2_README) - 摄像头采集
+- [RGA 模块](RGA_README) - 图像处理
+- [SharedBufferState](Utils_SharedBufferState) - 共享缓冲区状态

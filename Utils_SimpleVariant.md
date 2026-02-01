@@ -337,8 +337,8 @@ printf("Point: (%d, %d)\n", p.x, p.y);
 
 ## 相关文档
 
-- [Types](./types_wiki) - 类型定义
-- [Utils 模块总览](./README)
+- [Types](Utils_Types) - 类型定义
+- [Utils 模块总览](Utils_README)
 
 ---
 

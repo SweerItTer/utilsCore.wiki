@@ -432,9 +432,9 @@ for (const auto& ctrl : diff) {
 
 ## 相关文档
 
-- [ParamProcessor](./paramprocessor_wiki) - 参数自动处理
-- [ParamLogger](./paramlogger_wiki) - 参数日志记录
-- [V4L2Param 模块总览](./README)
+- [ParamProcessor](V4L2Param_ParamProcessor) - 参数自动处理
+- [ParamLogger](V4L2Param_ParamLogger) - 参数日志记录
+- [V4L2Param 模块总览](V4L2Param_README)
 
 ---
 

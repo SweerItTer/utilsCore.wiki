@@ -358,9 +358,9 @@ std::thread processThread([]() {
 
 ## 相关文档
 
-- [ThreadPauser](./threadpauser_wiki) - 线程暂停控制
-- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
-- [Utils 模块总览](./README)
+- [ThreadPauser](Utils_ThreadPauser) - 线程暂停控制
+- [AsyncThreadPool](Utils_AsyncThreadPool) - 异步线程池
+- [Utils 模块总览](Utils_README)
 
 ---
 

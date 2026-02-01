@@ -490,9 +490,9 @@ connPool.release(std::move(conn));
 
 ## 相关文档
 
-- [FixedSizePool](./fixedsizepool_wiki) - 固定大小内存池
-- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
-- [Utils 模块总览](./README)
+- [FixedSizePool](Utils_FixedSizePool) - 固定大小内存池
+- [AsyncThreadPool](Utils_AsyncThreadPool) - 异步线程池
+- [Utils 模块总览](Utils_README)
 
 ---
 

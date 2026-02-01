@@ -10,7 +10,7 @@ DMA 模块提供 DMA-BUF（Direct Memory Access Buffer）的管理功能，支�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `DmaBuffer` | [dmabuffer_wiki.md](./dmabuffer_wiki) | DMA-BUF 缓冲区 |
+| `DmaBuffer` | [DmaBuffer](DMA_DmaBuffer) | DMA-BUF 缓冲区 |
 
 ## 功能特性
 
@@ -160,10 +160,10 @@ DmaBuffer → fd → 跨设备共享 → 引用计数管理
 
 ## 相关模块
 
-- [Utils 模块](.Utils_READMEREADME) - 共享缓冲区状态
-- [V4L2 模块](.V4L2_READMEREADME) - V4L2 设备采集
-- [RGA 模块](.RGA_READMEREADME) - RGA 图像处理
-- [DRM 模块](.DRM_READMEREADME) - DRM 显示
+- [Utils 模块](Utils_README) - 共享缓冲区状态
+- [V4L2 模块](V4L2_README) - V4L2 设备采集
+- [RGA 模块](RGA_README) - RGA 图像处理
+- [DRM 模块](DRM_README) - DRM 显示
 
 ## 参考资料
 

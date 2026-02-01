@@ -708,10 +708,10 @@ auto [dmabuf2, slot_id2] = encoder2->acquireWritableSlot();
 
 ## 相关文档
 
-- [EncoderContext](./encodercontext_wiki) - 编码器上下文
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA 缓冲区
-- [StreamWriter](./streamwriter_wiki) - 流写入器
-- [MPP 模块总览](./README)
+- [EncoderContext](MPP_EncoderContext) - 编码器上下文
+- [DmaBuffer](DMA_DmaBuffer) - DMA 缓冲区
+- [StreamWriter](MPP_StreamWriter) - 流写入器
+- [MPP 模块总览](MPP_README)
 
 ---
 

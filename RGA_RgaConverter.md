@@ -327,10 +327,10 @@ RgaConverter::instance().FormatTransform(params);
 
 ## 相关文档
 
-- [RgaProcessor](./rgaprocessor_wiki) - RGA 处理流水线
-- [FormatTool](./formattool_wiki) - 格式转换工具
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
-- [RGA 模块总览](./README)
+- [RgaProcessor](RGA_RgaProcessor) - RGA 处理流水线
+- [FormatTool](RGA_FormatTool) - 格式转换工具
+- [DmaBuffer](DMA_DmaBuffer) - DMA-BUF 缓冲区
+- [RGA 模块总览](RGA_README)
 
 ---
 

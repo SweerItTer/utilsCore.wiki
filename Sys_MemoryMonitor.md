@@ -266,9 +266,9 @@ while (std::getline(file, line)) {
 
 ## 相关文档
 
-- [ResourceMonitor](./base_wiki) - 资源监控基类
-- [CpuMonitor](./cpumonitor_wiki) - CPU 监控
-- [Sys 模块总览](./README)
+- [Base](Sys_Base) - 资源监控基类
+- [CpuMonitor](Sys_CpuMonitor) - CPU 监控
+- [Sys 模块总览](Sys_README)
 
 ---
 

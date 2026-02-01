@@ -470,9 +470,9 @@ pauser.close();
 
 ## 相关文档
 
-- [ThreadUtils](./threadutils_wiki) - 线程工具
-- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
-- [Utils 模块总览](./README)
+- [ThreadUtils](Utils_ThreadUtils) - 线程工具
+- [AsyncThreadPool](Utils_AsyncThreadPool) - 异步线程池
+- [Utils 模块总览](Utils_README)
 
 ---
 

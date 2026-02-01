@@ -304,9 +304,9 @@ while (running) {
 
 ## 相关文档
 
-- [CpuMonitor](./cpumonitor_wiki) - CPU 监控
-- [MemoryMonitor](./memorymonitor_wiki) - 内存监控
-- [Sys 模块总览](./README)
+- [CpuMonitor](Sys_CpuMonitor) - CPU 监控
+- [MemoryMonitor](Sys_MemoryMonitor) - 内存监控
+- [Sys 模块总览](Sys_README)
 
 ---
 

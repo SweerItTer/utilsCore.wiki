@@ -289,10 +289,10 @@ struct [结构体名] {
 
 参考以下文档作为示例：
 
-- [DmaBuffer](DMA_READMEdmabuffer_wiki) - 完整的类文档示例
-- [DeviceController](DRM_READMEdevicecontroller_wiki) - 复杂类文档示例
-- [Base](Sys_READMEbase_wiki) - 工具类文档示例
-- [Logger](Utils_READMElogger_wiki) - 单例模式示例
+- [DmaBuffer](DMA_DmaBuffer) - 完整的类文档示例
+- [DeviceController](DRM_DeviceController) - 复杂类文档示例
+- [Base](Sys_Base) - 工具类文档示例
+- [Logger](Utils_Logger) - 单例模式示例
 
 ---
 

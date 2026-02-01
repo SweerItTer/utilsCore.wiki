@@ -1102,12 +1102,12 @@ int main() {
 
 ## 相关文档
 
-- [ObjectsPool](./objectspool_wiki) - C++ 对象池
-- [AsyncThreadPool](./asyncthreadpool_wiki) - 异步线程池
-- [RgaProcessor](.RGA_READMErgaprocessor_wiki) - RGA 处理器
-- [Frame](.V4L2_READMEframe_wiki) - 帧数据接口
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
-- [Utils 模块总览](./README)
+- [ObjectsPool](Utils_ObjectsPool) - C++ 对象池
+- [AsyncThreadPool](Utils_AsyncThreadPool) - 异步线程池
+- [RgaProcessor](RGA_RgaProcessor) - RGA 处理器
+- [Frame](V4L2_Frame) - 帧数据接口
+- [DmaBuffer](DMA_DmaBuffer) - DMA-BUF 缓冲区
+- [Utils 模块总览](Utils_README)
 
 ---
 

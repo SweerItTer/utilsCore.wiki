@@ -426,7 +426,7 @@ DrmDev::fd_ptr->registerResourceCallback(
 
 ## 相关文档
 
-- [DrmLayer](./drmlayer_wiki) - DRM 图层管理
-- [PlanesCompositor](./planescompositor_wiki) - DRM 平面合成
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
-- [README](./README) - DRM 模块总览
+- [DrmLayer](DRM_DrmLayer) - DRM 图层管理
+- [PlanesCompositor](DRM_PlanesCompositor) - DRM 平面合成
+- [DmaBuffer](DMA_DmaBuffer) - DMA-BUF 缓冲区
+- [README](DRM_README) - DRM 模块总览

@@ -350,9 +350,9 @@ void process_file(const std::string& filename) {
 
 ## 相关文档
 
-- [UdevMonitor](./udevmonitor_wiki) - Udev 监控
-- [CameraController](.V4L2_READMEcameracontroller_wiki) - 相机控制器
-- [Utils 模块总览](./README)
+- [UdevMonitor](Utils_UdevMonitor) - Udev 监控
+- [CameraController](V4L2_CameraController) - 相机控制器
+- [Utils 模块总览](Utils_README)
 
 ---
 

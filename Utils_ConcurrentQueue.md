@@ -403,9 +403,9 @@ for (auto& t : consumers) t.join();
 
 ## 相关文档
 
-- [SafeQueue](./safequeue_wiki) - 安全队列
-- [OrderedQueue](./orderedqueue_wiki) - 有序队列
-- [Utils 模块总览](./README)
+- [SafeQueue](Utils_SafeQueue) - 安全队列
+- [OrderedQueue](Utils_OrderedQueue) - 有序队列
+- [Utils 模块总览](Utils_README)
 
 ---
 

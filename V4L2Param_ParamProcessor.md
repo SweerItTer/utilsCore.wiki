@@ -517,10 +517,10 @@ processor.start();
 
 ## 相关文档
 
-- [ParamControl](./paramcontrol_wiki) - 参数控制
-- [ParamLogger](./paramlogger_wiki) - 参数日志
-- [CameraController](.V4L2_READMEcameracontroller_wiki) - 相机控制器
-- [V4L2 参数模块总览](./README)
+- [ParamControl](V4L2Param_ParamControl) - 参数控制
+- [ParamLogger](V4L2Param_ParamLogger) - 参数日志
+- [CameraController](V4L2_CameraController) - 相机控制器
+- [V4L2 参数模块总览](V4L2Param_README)
 
 ---
 

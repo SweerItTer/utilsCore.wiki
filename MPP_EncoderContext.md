@@ -596,10 +596,10 @@ ctx.resetConfig(cfg);
 
 ## 相关文档
 
-- [MppEncoderCore](./encodercore_wiki) - 编码器核心
-- [JpegEncoder](./jpegencoder_wiki) - JPEG 编码器
-- [StreamWriter](./streamwriter_wiki) - 流写入器
-- [MPP 模块总览](./README)
+- [MppEncoderCore](MPP_EncoderCore) - 编码器核心
+- [JpegEncoder](MPP_JpegEncoder) - JPEG 编码器
+- [StreamWriter](MPP_StreamWriter) - 流写入器
+- [MPP 模块总览](MPP_README)
 
 ---
 

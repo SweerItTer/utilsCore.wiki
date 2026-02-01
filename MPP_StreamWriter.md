@@ -434,9 +434,9 @@ std::thread([&]() {
 
 ## 相关文档
 
-- [EncoderContext](./encodercontext_wiki) - 编码器上下文
-- [EncoderCore](./encodercore_wiki) - 编码器核心
-- [MPP 模块总览](./README)
+- [EncoderContext](MPP_EncoderContext) - 编码器上下文
+- [EncoderCore](MPP_EncoderCore) - 编码器核心
+- [MPP 模块总览](MPP_README)
 
 ---
 

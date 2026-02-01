@@ -280,9 +280,9 @@ while (std::getline(file, line)) {
 
 ## 相关文档
 
-- [ResourceMonitor](./base_wiki) - 资源监控基类
-- [MemoryMonitor](./memorymonitor_wiki) - 内存监控
-- [Sys 模块总览](./README)
+- [Base](Sys_Base) - 资源监控基类
+- [MemoryMonitor](Sys_MemoryMonitor) - 内存监控
+- [Sys 模块总览](Sys_README)
 
 ---
 

@@ -10,14 +10,14 @@ RGA 模块提供 Rockchip RGA（2D 图形加速器）硬件的封装，支持格
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `RgaConverter` | [rgaconverter_wiki.md](./rgaconverter_wiki) | RGA 转换器（单例） |
-| `RgaProcessor` | [rgaprocessor_wiki.md](./rgaprocessor_wiki) | RGA 处理流水线 |
+| `RgaConverter` | [RgaConverter](RGA_RgaConverter) | RGA 转换器（单例） |
+| `RgaProcessor` | [RgaProcessor](RGA_RgaProcessor) | RGA 处理流水线 |
 
 ### 工具类
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `FormatTool` | [formattool_wiki.md](./formattool_wiki) | RGA/DRM/V4L2 格式映射 |
+| `FormatTool` | [FormatTool](RGA_FormatTool) | RGA/DRM/V4L2 格式映射 |
 
 ## 功能特性
 
@@ -174,9 +174,9 @@ rga_buffer_t buffer = wrapbuffer_fd(fd, 1920, 1080, rga_fmt);
 
 ## 相关模块
 
-- [V4L2 模块](.V4L2_READMEREADME) - V4L2 设备采集
-- [DRM 模块](.DRM_READMEREADME) - DRM 显示
-- [DMA 模块](.DMA_READMEREADME) - DMA-BUF 管理
+- [V4L2 模块](V4L2_README) - V4L2 设备采集
+- [DRM 模块](DRM_README) - DRM 显示
+- [DMA 模块](DMA_README) - DMA-BUF 管理
 
 ## 参考资料
 

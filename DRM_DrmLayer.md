@@ -375,10 +375,10 @@ FenceWatcher::instance().watchFence(drmFence, [layer]() {
 
 ## 相关文档
 
-- [DeviceController](./devicecontroller_wiki) - DRM 设备控制器
-- [PlanesCompositor](./planescompositor_wiki) - DRM 平面合成
-- [DmaBuffer](.DMA_READMEdmabuffer_wiki) - DMA-BUF 缓冲区
-- [DRM 模块总览](./README)
+- [DeviceController](DRM_DeviceController) - DRM 设备控制器
+- [PlanesCompositor](DRM_PlanesCompositor) - DRM 平面合成
+- [DmaBuffer](DMA_DmaBuffer) - DMA-BUF 缓冲区
+- [DRM 模块总览](DRM_README)
 
 ---
 
