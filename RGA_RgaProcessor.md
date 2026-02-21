@@ -28,35 +28,141 @@ RgaProcessor 是 utilsCore RGA 模块的核心类，提供 RGA 硬件加速的�
 
 ## 结构体分析
 
-### RgbaBuffer 结构体
+### RgbaBuffer 类（优化版本）
 
 #### 职责与用途
 
-RgbaBuffer 表示 RGA 处理后的输出缓冲区，包含共享缓冲区状态和使用标志。
+RgbaBuffer 是使用 RAII（资源获取即初始化）模式管理的 RGA 输出缓冲区类，提供：
+- 自动资源管理（DMA-BUF 或 MMAP）
+- 线程安全的状态管理
+- 移动语义支持，禁用拷贝语义
+- 内存类型感知的资源释放
 
-#### 结构体定义
+#### 类定义
 
 ```cpp
-struct RgbaBuffer {
-    std::shared_ptr<SharedBufferState> s;  // 共享缓冲区状态
-    bool in_use = false;                    // 是否正在使用
+namespace utils::rga {
+
+class RgbaBuffer {
+public:
+    /**
+     * @brief 构造函数 - 创建DMA-BUF缓冲区
+     * @param dmaBuf DMA-BUF共享指针
+     * @throws std::invalid_argument 如果DMA-BUF无效
+     */
+    RgbaBuffer(std::shared_ptr<DmaBuffer> dmaBuf);
     
-    ~RgbaBuffer();                          // 析构时标记无效
+    /**
+     * @brief 构造函数 - 创建MMAP缓冲区
+     * @param data 内存地址
+     * @param size 缓冲区大小
+     * @throws std::invalid_argument 如果参数无效
+     */
+    RgbaBuffer(void* data, size_t size);
     
-    // 禁用拷贝，允许移动
+    /**
+     * @brief 析构函数 - 自动释放资源
+     */
+    ~RgbaBuffer();
+    
+    // 禁用拷贝构造和赋值
     RgbaBuffer(const RgbaBuffer&) = delete;
     RgbaBuffer& operator=(const RgbaBuffer&) = delete;
+    
+    // 允许移动语义
     RgbaBuffer(RgbaBuffer&& other) noexcept;
     RgbaBuffer& operator=(RgbaBuffer&& other) noexcept;
+    
+    /**
+     * @brief 检查缓冲区是否有效
+     * @return true如果缓冲区有效，false否则
+     */
+    bool isValid() const noexcept;
+    
+    /**
+     * @brief 检查缓冲区是否正在使用
+     */
+    bool isInUse() const noexcept { return in_use_; }
+    
+    /**
+     * @brief 设置缓冲区使用状态
+     */
+    void setInUse(bool inUse) noexcept { in_use_ = inUse; }
+    
+    /**
+     * @brief 获取共享缓冲区状态
+     */
+    std::shared_ptr<SharedBufferState> getState() const noexcept { return state_; }
+    
+    /**
+     * @brief 获取DMA-BUF文件描述符（仅DMA-BUF模式）
+     */
+    int getFd() const noexcept;
+    
+    /**
+     * @brief 获取虚拟地址（仅MMAP模式）
+     */
+    void* getVirtualAddress() const noexcept;
+    
+    /**
+     * @brief 获取缓冲区大小
+     */
+    size_t getSize() const noexcept;
+    
+    /**
+     * @brief 获取内存类型
+     */
+    Frame::MemoryType getMemoryType() const noexcept { return memory_type_; }
+
+private:
+    std::shared_ptr<SharedBufferState> state_;
+    bool in_use_ = false;
+    Frame::MemoryType memory_type_ = Frame::MemoryType::MMAP;
 };
+
+} // namespace utils::rga
 ```
 
 #### 字段说明
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| `s` | `std::shared_ptr<SharedBufferState>` | 共享缓冲区状态 |
-| `in_use` | `bool` | 缓冲区是否正在使用 |
+| `state_` | `std::shared_ptr<SharedBufferState>` | 共享缓冲区状态（RAII管理） |
+| `in_use_` | `bool` | 缓冲区使用状态（原子操作保证线程安全） |
+| `memory_type_` | `Frame::MemoryType` | 内存类型（DMA-BUF 或 MMAP） |
+
+#### 设计优势
+
+1. **RAII 资源管理**: 自动释放 DMA-BUF 或 MMAP 资源
+2. **异常安全**: 构造函数失败时不会泄漏资源
+3. **移动语义**: 高效的所有权转移，避免深拷贝
+4. **内存类型感知**: 根据内存类型采用不同的释放策略
+5. **线程安全**: 使用原子操作保护使用状态
+
+#### 使用示例
+
+```cpp
+#include "utils/rga/rgaProcessor.h"
+
+// 创建DMA-BUF缓冲区
+auto dmaBuf = DmaBuffer::create(1920, 1080, DRM_FORMAT_NV12, 0, 0);
+utils::rga::RgbaBuffer buffer1(dmaBuf);
+
+// 创建MMAP缓冲区
+size_t bufferSize = 1920 * 1080 * 4;
+void* mmapData = mmap(nullptr, bufferSize, PROT_READ | PROT_WRITE,
+                     MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+utils::rga::RgbaBuffer buffer2(mmapData, bufferSize);
+
+// 检查缓冲区有效性
+if (buffer1.isValid() && buffer1.getMemoryType() == Frame::MemoryType::DMABUF) {
+    int fd = buffer1.getFd();
+    // 使用DMA-BUF文件描述符
+}
+
+// 移动语义示例
+utils::rga::RgbaBuffer buffer3 = std::move(buffer1);
+// buffer1 现在处于有效但空的状态
 
 ---
 
@@ -150,6 +256,43 @@ rgaConfig.srcFormat = convertV4L2toRGAFormat(V4L2_PIX_FMT_NV12);
 rgaConfig.poolSize = 5;
 
 RgaProcessor rgaProcessor(rgaConfig);
+```
+
+---
+
+### 析构函数
+
+```cpp
+~RgaProcessor()
+```
+
+**参数说明**: 无
+
+**返回值**: 无
+
+**所有权归属**:
+- 自动释放所有资源，包括工作线程和缓冲池
+- 如果RgaProcessor仍在运行，会自动调用stop()
+
+**注意事项**:
+1. 析构函数会自动停止处理线程
+2. 释放所有缓冲池资源
+3. 确保资源正确清理，避免内存泄漏
+4. 如果RgaProcessor仍在运行，析构函数会等待工作线程结束
+
+**使用例程**:
+```cpp
+{
+    RgaProcessor::Config cfg;
+    // ... 配置参数
+    RgaProcessor processor(cfg);
+    processor.start();
+    
+    // 使用processor处理数据
+    // ...
+    
+    // 离开作用域时自动调用析构函数，释放所有资源
+}
 ```
 
 ---

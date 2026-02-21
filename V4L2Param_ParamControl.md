@@ -300,13 +300,13 @@ for (const auto& ctrl : diff) {
 ### isSwitchControl() - 判断是否为开关控制（静态方法）
 
 ```cpp
-static bool isSwitchControl(const V4L2控制信息& info);
+static bool isSwitchControl(const V4L2ControlInfo& info);
 ```
 
 **参数说明**:
 - `info` (输入): V4L2ControlInfo 引用
 
-**返回值**: 
+**返回值**:
 - `true`: 是开关控制（如 V4L2_CID_POWER_LINE_FREQUENCY）
 - `false`: 不是开关控制
 
@@ -319,12 +319,12 @@ static bool isSwitchControl(const V4L2控制信息& info);
 ### isValueControl() - 判断是否为值控制（静态方法）
 
 ```cpp
-static bool isValueControl(const V4L2控制信息& info);
+static bool isValueControl(const V4L2ControlInfo& info);
 ```
 
 **参数说明**- `info` (输入): V4L2ControlInfo 引用
 
-**返回值**: 
+**返回值**:
 - `true`: 是值控制（如 V4L2_CID_BRIGHTNESS）
 - `false`: 不是值控制
 

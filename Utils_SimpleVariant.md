@@ -227,6 +227,44 @@ int assign(T val, VariantStorage<TFirst, TRest...>* s, int currentIndex = 0) {
 }
 ```
 
+**参数说明**:
+- `val` (输入): 要赋值的值
+- `s` (输入): VariantStorage 指针
+- `currentIndex` (输入): 当前类型索引（默认0）
+
+**返回值**: 类型在类型列表中的索引
+
+**注意事项**:
+1. 递归遍历类型列表
+2. 找到匹配类型时赋值并返回索引
+3. 继续递归直到找到匹配类型
+
+### assign 终止条件（最后一个类型）
+
+```cpp
+template <typename T, typename TLast>
+int assign(T val, VariantStorage<TLast>* s, int currentIndex = 0) {
+    if (std::is_same<T, TLast>::value) {
+        s->first = val;
+        return currentIndex;
+    } else {
+        throw std::runtime_error("Type not in variant");
+    }
+}
+```
+
+**参数说明**:
+- `val` (输入): 要赋值的值
+- `s` (输入): VariantStorage 指针（最后一个类型）
+- `currentIndex` (输入): 当前类型索引
+
+**返回值**: 类型在类型列表中的索引
+
+**注意事项**:
+1. 终止条件：处理最后一个类型
+2. 如果类型不匹配，抛出 `std::runtime_error` 异常
+3. 这是递归的终止点
+
 ### getImpl 递归获取
 
 ```cpp
@@ -239,6 +277,39 @@ T getImpl(const VariantStorage<TFirst, TRest...>* s) const {
     }
 }
 ```
+
+**参数说明**:
+- `s` (输入): VariantStorage 指针
+
+**返回值**: 存储的值
+
+**注意事项**:
+1. 递归遍历类型列表
+2. 找到匹配类型时返回值
+3. 继续递归直到找到匹配类型
+
+### getImpl 终止条件（最后一个类型）
+
+```cpp
+template <typename T, typename TLast>
+T getImpl(const VariantStorage<TLast>* s) const {
+    if (std::is_same<T, TLast>::value) {
+        return s->first;
+    } else {
+        throw std::runtime_error("Type not in variant");
+    }
+}
+```
+
+**参数说明**:
+- `s` (输入): VariantStorage 指针（最后一个类型）
+
+**返回值**: 存储的值
+
+**注意事项**:
+1. 终止条件：处理最后一个类型
+2. 如果类型不匹配，抛出 `std::runtime_error` 异常
+3. 这是递归的终止点
 
 ---
 

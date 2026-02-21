@@ -11,15 +11,15 @@ Utils 模块提供通用的工具类，包括线程管理、内存管理、队�
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `AsyncThreadPool` | [Utils_AsyncThreadPool.md](Utils_AsyncThreadPool) | 异步线程池 |
-| `ThreadPauser` | [Utils_ThreadPauser.md](Utils_ThreadPauser) | 线程暂停器（未完成） |
-| `ThreadUtils` | [Utils_ThreadUtils.md](Utils_ThreadUtils) | 线程工具（未完成） |
+| `ThreadPauser` | [Utils_ThreadPauser.md](Utils_ThreadPauser) | 线程暂停器 |
+| `ThreadUtils` | [Utils_ThreadUtils.md](Utils_ThreadUtils) | 线程工具 |
 
 ### 内存管理
 
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `FixedSizePool` | [Utils_FixedSizePool.md](Utils_FixedSizePool) | 固定大小对象池 |
-| `ObjectsPool` | [Utils_ObjectsPool.md](Utils_ObjectsPool) | 对象池（未完成） |
+| `ObjectsPool` | [Utils_ObjectsPool.md](Utils_ObjectsPool) | 对象池 |
 | `SharedBufferState` | [Utils_SharedBufferState.md](Utils_SharedBufferState) | 共享缓冲区状态 |
 
 ### 队列
@@ -27,32 +27,32 @@ Utils 模块提供通用的工具类，包括线程管理、内存管理、队�
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `SafeQueue` | [Utils_SafeQueue.md](Utils_SafeQueue) | 线程安全队列 |
-| `OrderedQueue` | [Utils_OrderedQueue.md](Utils_OrderedQueue) | 有序队列（未完成） |
-| `ConcurrentQueue` | [Utils_ConcurrentQueue.md](Utils_ConcurrentQueue) | 并发队列（未完成） |
+| `OrderedQueue` | [Utils_OrderedQueue.md](Utils_OrderedQueue) | 有序队列 |
+| `ConcurrentQueue` | [Utils_ConcurrentQueue.md](Utils_ConcurrentQueue) | 并发队列 |
 
 ### 文件描述符
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `FdWrapper` | [Utils_FdWrapper.md](Utils_FdWrapper) | 文件描述符包装器（未完成） |
-| `FenceWatcher` | [Utils_FenceWatcher.md](Utils_FenceWatcher) | Fence 监控器（未完成） |
+| `FdWrapper` | [Utils_FdWrapper.md](Utils_FdWrapper) | 文件描述符包装器 |
+| `FenceWatcher` | [Utils_FenceWatcher.md](Utils_FenceWatcher) | Fence 监控器 |
 
 ### 日志和监控
 
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `Logger` | [Utils_Logger.md](Utils_Logger) | 日志系统 |
-| `CpuMonitor` | [Sys_CpuMonitor.md](Sys_CpuMonitor) | CPU 监控（未完成） |
-| `MemoryMonitor` | [Sys_MemoryMonitor.md](Sys_MemoryMonitor) | 内存监控（未完成） |
+| `CpuMonitor` | [Sys_CpuMonitor.md](Sys_CpuMonitor) | CPU 监控 |
+| `MemoryMonitor` | [Sys_MemoryMonitor.md](Sys_MemoryMonitor) | 内存监控 |
 | `UdevMonitor` | [Utils_UdevMonitor.md](Utils_UdevMonitor) | 设备监控 |
 
 ### 其他工具
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `ProgressBar` | [Utils_ProgressBar.md](Utils_ProgressBar) | 进度条（未完成） |
-| `SimpleVariant` | [Utils_SimpleVariant.md](Utils_SimpleVariant) | 简单变体（未完成） |
-| `Types` | [Utils_Types.md](Utils_Types) | 类型定义（未完成） |
+| `ProgressBar` | [Utils_ProgressBar.md](Utils_ProgressBar) | 进度条 |
+| `SimpleVariant` | [Utils_SimpleVariant.md](Utils_SimpleVariant) | 简单变体 |
+| `Types` | [Utils_Types.md](Utils_Types) | 类型定义 |
 
 ## 功能特性
 
@@ -104,20 +104,25 @@ int result = future.get();
 printf("Result: %d\n", result);
 ```
 
-### 对象池
+### 内存池
 
 ```cpp
-// 创建对象池
-FixedSizePool<MyClass> pool(16);
+// 创建内存池，分配 16 字节大小的内存块
+FixedSizePool pool(16);
 
-// 获取对象
-auto obj = pool.pop();
-if (obj) {
-    // 使用对象
-    obj->process();
+// 分配内存
+void* ptr = pool.allocate();
+if (ptr) {
+    // 使用内存
+    int* value = new(ptr) int(42);  // 在分配的内存上构造对象
+    *value = 42;
+    printf("Value: %d\n", *value);
     
-    // 归还对象
-    pool.push(std::move(obj));
+    // 销毁对象
+    value->~int();
+    
+    // 释放内存
+    pool.deallocate(ptr);
 }
 ```
 
@@ -195,7 +200,7 @@ monitor.start();
 ## 线程安全
 
 - AsyncThreadPool: 线程安全，可以并发提交任务
-- FixedSizePool: 需要外部同步
+- FixedSizePool: 线程安全，使用线程本地缓存和互斥锁保护全局数据结构
 - SafeQueue: 线程安全，所有操作都是线程安全的
 - SharedBufferState: 线程安全，valid 标志使用原子操作
 - Logger: 线程安全，可以并发记录日志

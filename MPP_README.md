@@ -10,23 +10,23 @@ MPP 模块提供 Rockchip MPP（Media Process Platform）的封装，支持视�
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `EncoderContext` | [EncoderContext](MPP_EncoderContext) | 编码器上下文（未完成） |
-| `EncoderCore` | [EncoderCore](MPP_EncoderCore) | 编码器核心（未完成） |
+| `EncoderContext` | [EncoderContext](MPP_EncoderContext) | 编码器上下文 |
+| `EncoderCore` | [EncoderCore](MPP_EncoderCore) | 编码器核心 |
 | `JpegEncoder` | [JpegEncoder](MPP_JpegEncoder) | JPEG 编码器 |
-| `StreamWriter` | [StreamWriter](MPP_StreamWriter) | 流写入器（未完成） |
+| `StreamWriter` | [StreamWriter](MPP_StreamWriter) | 流写入器 |
 
 ### 资源管理
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `MppResourceGuard` | [MppResourceGuard](MPP_MppResourceGuard) | 资源管理（未完成） |
+| `MppResourceGuard` | [MppResourceGuard](MPP_MppResourceGuard) | 资源管理 |
 
 ### 工具类
 
 | 类 | 文档 | 说明 |
 |----|------|------|
-| `FileTools` | [FileTools](MPP_FileTools) | 文件工具（未完成） |
-| `FormatTool` | [FormatTool](MPP_FormatTool) | 格式工具（未完成） |
+| `FileTools` | [FileTools](MPP_FileTools) | 文件工具 |
+| `FormatTool` | [FormatTool](MPP_FormatTool) | 格式工具 |
 
 ## 功能特性
 
@@ -59,41 +59,55 @@ JpegEncoder::Config cfg;
 cfg.width = 1920;
 cfg.height = 1080;
 cfg.format = MPP_FMT_YUV420SP;
-cfg.quality = 85;
+cfg.quality = 8;  // 0-10，值越大质量越高
+cfg.save_dir = "/tmp/jpeg";  // 保存目录
 
 JpegEncoder encoder(cfg);
 
-std::vector<uint8_t> jpeg_data = encoder.encode(yuv_data, yuv_size);
+// 从 DMA-BUF 捕获并编码到文件
+DmaBufferPtr dma_buffer = get_dmabuf_from_camera();
+bool success = encoder.captureFromDmabuf(dma_buffer);
 
-// 保存文件
-FILE* fp = fopen("output.jpg", "wb");
-fwrite(jpeg_data.data(), 1, jpeg_data.size(), fp);
-fclose(fp);
+if (success) {
+    printf("JPEG 编码成功，文件已保存到 %s\n", cfg.save_dir.c_str());
+}
 ```
 
 ### 质量控制
 
 ```cpp
+JpegEncoder::Config cfg;
+cfg.width = 1920;
+cfg.height = 1080;
+cfg.format = MPP_FMT_YUV420SP;
+cfg.quality = 10;  // 最高质量
+cfg.save_dir = "/tmp/high_quality_jpeg";
+
 JpegEncoder encoder(cfg);
 
-// 设置质量
-encoder.setQuality(90);  // 高质量
-
-// 编码
-auto jpeg_data = encoder.encode(yuv_data, yuv_size);
+// 质量通过 Config 结构体设置，无法在编码后修改
+// 如果需要不同质量，需要重新创建 Config 或使用 resetConfig()
+DmaBufferPtr dma_buffer = get_dmabuf_from_camera();
+encoder.captureFromDmabuf(dma_buffer);
 ```
 
 ### 批量编码
 
 ```cpp
+JpegEncoder::Config cfg;
+cfg.width = 1920;
+cfg.height = 1080;
+cfg.format = MPP_FMT_YUV420SP;
+cfg.quality = 8;
+cfg.save_dir = "/tmp/batch_jpeg";
+
 JpegEncoder encoder(cfg);
 
 for (int i = 0; i < 100; ++i) {
-    auto yuv_data = get_yuv_frame(i);
-    auto jpeg_data = encoder.encode(yuv_data.data(), yuv_data.size());
+    DmaBufferPtr frame = get_dmabuf_frame(i);
+    encoder.captureFromDmabuf(frame);
     
-    // 保存
-    save_jpeg(jpeg_data);
+    printf("已编码第 %d 帧\n", i);
 }
 ```
 

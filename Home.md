@@ -16,6 +16,7 @@
 |------|---------|
 | **DMA** | [DmaBuffer 文档](DMA_DmaBuffer) |
 | **DRM** | [DRM 模块总览](DRM_README)<br>[DeviceController](DRM_DeviceController)<br>[DrmLayer](DRM_DrmLayer)<br>[PlanesCompositor](DRM_PlanesCompositor)<br>[DrmBpp](DRM_DrmBpp) |
+| **NET** | [NET 模块总览](NET_README)<br>[TcpServer](NET_TcpServer)<br>[SocketConnection](NET_SocketConnection)<br>[CommandHandler](NET_CommandHandler)<br>[DataPacket](NET_DataPacket) |
 | **V4L2** | [V4L2 模块总览](V4L2_README)<br>[CameraController](V4L2_CameraController)<br>[Frame](V4L2_Frame) |
 | **V4L2 参数** | [参数模块总览](V4L2Param_README)<br>[ParamControl](V4L2Param_ParamControl)<br>[ParamProcessor](V4L2Param_ParamProcessor) |
 | **RGA** | [RGA 模块总览](RGA_README)<br>[RgaConverter](RGA_RgaConverter)<br>[RgaProcessor](RGA_RgaProcessor) |
@@ -169,6 +170,30 @@
 
 ---
 
+#### 网络 (NET)
+
+**tcpServer**
+- 文件：`include/utils/net/tcpServer.h`, `src/utils/net/tcpServer.cpp`
+- 功能：TCP 服务器主类
+- 特点：命令注册、多客户端并发、线程池异步处理
+
+**socketConnection**
+- 文件：`include/utils/net/socketConnection.h`, `src/utils/net/socketConnection.cpp`
+- 功能：Socket 连接管理
+- 特点：接收/发送线程、Keep-Alive、状态管理
+
+**commandHandler**
+- 文件：`include/utils/net/commandHandler.h`, `src/utils/net/commandHandler.cpp`
+- 功能：命令处理器
+- 特点：命令注册表、线程安全、动态注册/注销
+
+**fdWrapper**
+- 文件：`include/utils/fdWrapper.h`
+- 功能：RAII 文件描述符包装器
+- 特点：移动语义、自动关闭、异常安全
+
+---
+
 #### MPP 编码
 
 **encoderContext**
@@ -191,11 +216,6 @@
 - 功能：双线程分段写入器
 - 特点：双写线程，分段切换，调度线程
 - 缺点：和I帧强相关
-
-**encoderPool**
-- 文件：`include/utils/mpp/encoderPool.h`
-- 功能：编码器池
-- 特点：多核心，线程池
 
 ---
 

@@ -93,21 +93,38 @@ enum class OverflowPolicy {
 ```cpp
 explicit SafeQueue(size_t capacity, OverflowPolicy policy = OverflowPolicy::DISCARD_OLDEST);
 ~SafeQueue();
+
+// 禁止拷贝
+SafeQueue(const SafeQueue&) = delete;
+SafeQueue& operator=(const SafeQueue&) = delete;
+
+// 允许移动
+SafeQueue(SafeQueue&& other) noexcept;
+SafeQueue& operator=(SafeQueue&& other) noexcept;
 ```
 
 **参数说明**:
 - `capacity` (输入): 队列容量
 - `policy` (输入): 溢出策略
+- `other` (输入): 要移动的源队列
 
 **返回值**: 无
 
-**所有权归属**: 
+**所有权归属**:
 - SafeQueue 拥有队列元素的所有权
+- 移动操作会转移所有权
 
 **注意事项**:
 1. capacity 必须大于 0
 2. 默认溢出策略为 DISCARD_OLDEST
 3. 析构时会清空队列
+4. 禁止拷贝构造和拷贝赋值
+5. 支持移动构造和移动赋值
+6. 移动操作是线程安全的（使用双锁避免死锁）
+7. 移动构造函数通过调用移动赋值运算符实现
+8. 移动赋值运算符使用双锁机制（std::lock）避免对称死锁
+9. 移动后源对象会被重置为空状态（head_=0, tail_=0, size_=0, capacity_=0, shutdown_=true）
+10. 移动操作会转移所有队列元素的所有权
 
 **使用例程**:
 ```cpp
@@ -116,6 +133,13 @@ SafeQueue<FramePtr> queue(100, SafeQueue<FramePtr>::OverflowPolicy::DISCARD_OLDE
 
 // 创建队列，容量为 100，溢出时阻塞
 SafeQueue<FramePtr> queue(100, SafeQueue<FramePtr>::OverflowPolicy::BLOCK);
+
+// 移动构造
+SafeQueue<FramePtr> queue2 = std::move(queue);
+
+// 移动赋值
+SafeQueue<FramePtr> queue3;
+queue3 = std::move(queue2);
 ```
 
 ---

@@ -541,7 +541,7 @@ watcher.registerRawPositionCallback([](int32_t x, int32_t y) {
 watcher.start();
 ```
 
-### 圃景 3: 分辨率映射
+### 场景 3: 分辨率映射
 
 ```cpp
 MouseWatcher watcher;
@@ -558,7 +558,7 @@ watcher.registerMappedPositionCallback([](int32_t x, int32_t y) {
 watcher.start();
 ```
 
-### 圜景 4: 暂停和恢复
+### 场景 4: 暂停和恢复
 
 ```cpp
 MouseWatcher watcher;
@@ -579,7 +579,7 @@ watcher.pause();
 watcher.resume();
 ```
 
-### 在景 5: 主动获取位置
+### 场景 5: 主动获取位置
 
 ```cpp
 MouseWatcher watcher;

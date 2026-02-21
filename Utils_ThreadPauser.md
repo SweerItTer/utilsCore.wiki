@@ -56,26 +56,55 @@ ThreadPauser 是线程暂停的封装类，提供：
 ```cpp
 ThreadPauser();
 ~ThreadPauser();
+
+// 移动构造函数
+ThreadPauser(ThreadPauser&& other) noexcept;
+
+// 移动赋值运算符
+ThreadPauser& operator=(ThreadPauser&& other) noexcept;
+
+// 禁用拷贝构造和拷贝赋值
+ThreadPauser(const ThreadPauser&) = delete;
+ThreadPauser& operator=(const ThreadPauser&) = delete;
 ```
 
-**参数说明**: 无
+**参数说明**:
+- `other`: 要移动的源对象（移动操作后源对象处于有效但未定义状态）
 
-**返回值**: 无
+**返回值**:
+- 移动构造函数：无
+- 移动赋值运算符：返回 `*this` 的引用
 
-**所有权归属**: 
+**所有权归属**:
 - ThreadPauser 拥有内部资源的所有权
+- 移动操作后，资源所有权从源对象转移到目标对象
 
 **异常**:
-- 构造函数可能抛出 `std::system_error`，如果 eventfd 创建失败
+- 默认构造函数会在 eventfd 创建失败时抛出`std::system_error`
+- 移动构造函数和移动赋值运算符为 `noexcept`，保证不抛出异常
 
 **注意事项**:
 1. 构造时创建 eventfd
 2. 初始状态为未暂停
 3. 支持移动语义，禁止拷贝
+4. 移动操作后，源对象处于有效但未定义状态（通常为空状态）
+5. 移动构造函数和移动赋值运算符保证不抛出异常，适合在容器中使用
 
 **使用例程**:
 ```cpp
+// 默认构造
 ThreadPauser pauser;
+
+// 移动构造
+ThreadPauser pauser2 = std::move(pauser);
+
+// 移动赋值
+ThreadPauser pauser3;
+pauser3 = std::move(pauser2);
+
+// 在容器中使用
+std::vector<ThreadPauser> pausers;
+pausers.emplace_back();  // 使用移动语义
 ```
 
 ---
@@ -434,6 +463,11 @@ std::thread monitor([&]() {
         sleep(1);
     }
 });
+
+while(running) {
+    pauser.wait_if_paused();
+    // do something
+}
 ```
 
 ### 场景 5: 关闭控制器

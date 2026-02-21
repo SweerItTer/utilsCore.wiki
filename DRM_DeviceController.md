@@ -272,6 +272,90 @@ size_t refreshPlane(uint32_t crtc_id);
 
 ---
 
+##### getPropertyId() - 获取属性ID
+
+```cpp
+uint32_t getPropertyId(int fd, drmModeObjectPropertiesPtr props, const char *name);
+```
+
+**参数说明**:
+- `fd` (输入): DRM 文件描述符
+- `props` (输入): DRM 对象属性集合
+- `name` (输入): 属性名称
+
+**返回值**:
+- 成功: 返回属性ID
+- 失败: 返回 0
+
+**所有权归属**: 只读访问,不转移所有权
+
+**注意事项**:
+- 用于查询 DRM 对象的属性ID
+- 通常用于原子提交时设置属性
+
+---
+
+##### getDevices() - 获取设备组合列表
+
+```cpp
+SharedDev& getDevices();
+```
+
+**参数说明**: 无
+
+**返回值**: 设备组合列表的引用
+
+**所有权归属**: 只读访问,不转移所有权
+
+**注意事项**:
+- 返回当前所有可用的设备组合 (connector-crtc 绑定)
+- 使用 `devMutex` 保护并发访问
+- 热插拔后需要调用 `refreshAllDevices()` 更新列表
+
+---
+
+##### getResources() - 获取资源
+
+```cpp
+std::shared_ptr<drmModeRes> getResources() const;
+```
+
+**参数说明**: 无
+
+**返回值**:
+- 成功: 返回 `drmModeRes` 智能指针
+- 失败: 返回 `nullptr`
+
+**所有权归属**: 返回的 `shared_ptr` 使用自定义 Deleter 自动释放
+
+**注意事项**:
+- 返回 DRM 资源信息 (connector/encoder/crtc)
+- 使用 `resMutex` 保护并发访问
+- 热插拔后需要调用 `refreshResources()` 更新资源
+
+---
+
+##### getPlaneResources() - 获取平面资源
+
+```cpp
+std::shared_ptr<drmModePlaneRes> getPlaneResources() const;
+```
+
+**参数说明**: 无
+
+**返回值**:
+- 成功: 返回 `drmModePlaneRes` 智能指针
+- 失败: 返回 `nullptr`
+
+**所有权归属**: 返回的 `shared_ptr` 使用自定义 Deleter 自动释放
+
+**注意事项**:
+- 返回 DRM 平面资源信息
+- 使用 `resMutex` 保护并发访问
+- 热插拔后需要调用 `refreshResources()` 更新资源
+
+---
+
 ## 所有权规则总结
 
 | 资源 | 拥有者 | 释放方式 | 线程保护 |

@@ -89,6 +89,10 @@ using FrameQueue = moodycamel::ConcurrentQueue<FramePtr>;
 #endif // TYPES_H
 ```
 
+**代码说明**:
+1. 第10行：`// #include "safeQueue.h"`, 第15行：`// using FrameQueue = SafeQueue<FramePtr>;` - 注释掉的备用定义，当前使用 `moodycamel::ConcurrentQueue<FramePtr>`
+2. 这些注释掉的代码行显示了历史演变和备用选项，实际使用的是第11行的 `concurrentqueue.h` 和第16行的 `moodycamel::ConcurrentQueue<FramePtr>`
+
 ---
 
 ## 典型使用场景

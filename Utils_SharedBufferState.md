@@ -124,6 +124,24 @@ std::atomic<bool> valid{false};
 
 ## 构造函数
 
+### 私有默认构造函数
+
+```cpp
+private:
+SharedBufferState();
+```
+
+**参数说明**: 无
+
+**返回值**: 无
+
+**所有权归属**: 创建一个无效的 SharedBufferState 对象
+
+**注意事项**:
+1. 私有构造函数，只能由类内部使用
+2. 创建一个无效的 SharedBufferState 对象（valid = false）
+3. 用于内部实现，外部不应直接调用
+
 ### 裸指针/裸 fd 构造函数
 
 ```cpp
@@ -137,7 +155,7 @@ SharedBufferState(int fd = -1, void* ptr = nullptr, size_t len = 0);
 
 **返回值**: 无
 
-**所有权归属**: 
+**所有权归属**:
 - 如果 ptr 不为空且 fd 为 -1，类型为 MMAP
 - 如果 fd > 0 且 ptr 为空，类型为 DMABUF_FD，SharedBufferState 管理 fd
 

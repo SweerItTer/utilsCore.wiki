@@ -11,8 +11,8 @@ Sys 模块提供系统监控功能，包括 CPU 使用率、内存使用率等�
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `CpuMonitor` | [Sys_CpuMonitor.md](Sys_CpuMonitor) | CPU 监控 |
-| `MemoryMonitor` | [Sys_MemoryMonitor.md](Sys_MemoryMonitor) | 内存监控（未完成） |
-| `Base` | [Sys_Base.md](Sys_Base) | 基础工具函数（未完成） |
+| `MemoryMonitor` | [Sys_MemoryMonitor.md](Sys_MemoryMonitor) | 内存监控 |
+| `ResourceMonitor` | [Sys_Base.md](Sys_Base) | 资源监控基类 |
 
 ## 功能特性
 
@@ -40,28 +40,37 @@ Sys 模块提供系统监控功能，包括 CPU 使用率、内存使用率等�
 ### CPU 监控
 
 ```cpp
-// 获取总 CPU 使用率
-auto info = CpuMonitor::instance().getCpuInfo();
-printf("CPU Usage: %.2f%%\n", info.total);
+// 创建 CPU 监控器实例
+CpuMonitor cpu_monitor(1000);  // 轮询间隔 1000ms
 
-// 获取所有 CPU 核心
-auto infos = CpuMonitor::instance().getAllCpuInfo();
-for (const auto& info : infos) {
-    printf("CPU %d: %.2f%%\n", info.cpu_id, info.total);
+// 获取 CPU 使用率
+float cpu_usage = cpu_monitor.getUsage();
+printf("CPU Usage: %.2f%%\n", cpu_usage);
+
+// 持续监控示例
+for (int i = 0; i < 10; ++i) {
+    float usage = cpu_monitor.getUsage();
+    printf("CPU Usage [%d]: %.2f%%\n", i, usage);
+    sleep(1);
 }
-
-// 获取负载平均值
-auto load = CpuMonitor::instance().getLoadAvg();
-printf("Load: %.2f, %.2f, %.2f\n", load[0], load[1], load[2]);
 ```
 
 ### 内存监控
 
 ```cpp
-// 获取内存信息
-auto mem_info = MemoryMonitor::instance().getMemoryInfo();
-printf("Memory Usage: %.2f%%\n", mem_info.usage);
-printf("Available: %.2f GB\n", mem_info.available / 1024.0 / 1024.0 / 1024.0);
+// 创建内存监控器实例
+MemoryMonitor mem_monitor(2000);  // 轮询间隔 2000ms
+
+// 获取内存使用率
+float mem_usage = mem_monitor.getUsage();
+printf("Memory Usage: %.2f%%\n", mem_usage);
+
+// 持续监控示例
+for (int i = 0; i < 5; ++i) {
+    float usage = mem_monitor.getUsage();
+    printf("Memory Usage [%d]: %.2f%%\n", i, usage);
+    sleep(2);
+}
 ```
 
 ## 线程安全

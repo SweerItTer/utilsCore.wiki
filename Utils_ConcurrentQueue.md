@@ -49,14 +49,14 @@ ConcurrentQueue 是高性能无锁并发队列的封装类，提供：
 ### ProducerToken - 生产者 Token
 
 ```cpp
-struct ProducerToken;
+struct moodycamel::ProducerToken;
 ```
 
 **职责**: 显式生产者标识，用于优化生产者性能
 
 **使用例程**:
 ```cpp
-ProducerToken token(queue);
+moodycamel::ProducerToken token(queue);
 queue.enqueue(token, item);
 ```
 
@@ -65,14 +65,14 @@ queue.enqueue(token, item);
 ### ConsumerToken - 消费者 Token
 
 ```cpp
-struct ConsumerToken;
+struct moodycamel::ConsumerToken;
 ```
 
 **职责**: 显式消费者标识，用于优化消费者性能
 
 **使用例程**:
 ```cpp
-ConsumerToken token(queue);
+moodycamel::ConsumerToken token(queue);
 queue.try_dequeue(token, item);
 ```
 
@@ -143,18 +143,18 @@ queue.enqueue(std::string("hello"));
 ### enqueue() - 入队（显式生产者）
 
 ```cpp
-bool enqueue(ProducerToken& token, const T& item);
-bool enqueue(ProducerToken& token, T&& item);
+bool enqueue(moodycamel::ProducerToken& token, const T& item);
+bool enqueue(moodycamel::ProducerToken& token, T&& item);
 ```
 
 **参数说明**:
 - `token` (输入): 生产者 Token
 - `item` (输入): 要入队的元素
 
-**返回值**: 
+**返回值**:
 - true: 入队成功
 
-**所有权归属**: 
+**所有权归属**:
 - 元素所有权转移给队列
 
 **注意事项**:
@@ -164,7 +164,7 @@ bool enqueue(ProducerToken& token, T&& item);
 
 **使用例程**:
 ```cpp
-ProducerToken token(queue);
+moodycamel::ProducerToken token(queue);
 queue.enqueue(token, 42);
 ```
 
@@ -204,18 +204,18 @@ if (queue.try_dequeue(item)) {
 ### try_dequeue() - 尝试出队（显式消费者）
 
 ```cpp
-bool try_dequeue(ConsumerToken& token, T& item);
+bool try_dequeue(moodycamel::ConsumerToken& token, T& item);
 ```
 
 **参数说明**:
 - `token` (输入): 消费者 Token
 - `item` (输出): 出队的元素
 
-**返回值**: 
+**返回值**:
 - true: 出队成功
 - false: 队列空
 
-**所有权归属**: 
+**所有权归属**:
 - 元素所有权转移给调用者
 
 **注意事项**:
@@ -225,7 +225,7 @@ bool try_dequeue(ConsumerToken& token, T& item);
 
 **使用例程**:
 ```cpp
-ConsumerToken token(queue);
+moodycamel::ConsumerToken token(queue);
 T item;
 if (queue.try_dequeue(token, item)) {
     printf("Got item\n");
@@ -337,7 +337,7 @@ ConcurrentQueue<int> queue;
 
 // 生产者
 std::thread producer([&]() {
-    ProducerToken token(queue);
+    moodycamel::ProducerToken token(queue);
     for (int i = 0; i < 100; ++i) {
         queue.enqueue(token, i);
     }
@@ -345,7 +345,7 @@ std::thread producer([&]() {
 
 // 消费者
 std::thread consumer([&]() {
-    ConsumerToken token(queue);
+    moodycamel::ConsumerToken token(queue);
     int item;
     while (queue.try_dequeue(token, item)) {
         printf("Got: %d\n", item);
@@ -365,7 +365,7 @@ ConcurrentQueue<Task> queue;
 std::vector<std::thread> producers;
 for (int i = 0; i < 4; ++i) {
     producers.emplace_back([&, i]() {
-        ProducerToken token(queue);
+        moodycamel::ProducerToken token(queue);
         for (int j = 0; j < 100; ++j) {
             queue.enqueue(token, Task{i, j});
         }
@@ -376,7 +376,7 @@ for (int i = 0; i < 4; ++i) {
 std::vector<std::thread> consumers;
 for (int i = 0; i < 4; ++i) {
     consumers.emplace_back([&]() {
-        ConsumerToken token(queue);
+        moodycamel::ConsumerToken token(queue);
         Task item;
         while (queue.try_dequeue(token, item)) {
             process(item);

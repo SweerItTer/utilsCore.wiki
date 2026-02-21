@@ -590,7 +590,7 @@ ctx.resetConfig(cfg);
 5. **预设配置**: 优先使用 `DefaultConfigs` 命名空间的预设配置
 6. **动态重配置**: 使用 `resetConfig()` 动态修改参数
 7. **质量因子**: JPEG quality 参数范围是 0-10（内部转换为 0-100）
-8. **码率计算**: `bitrate_mbps = 0` 时使用 MPP 默认公式计算
+8. **码率计算**: 在 `defconfig_video_recording()` 等预设配置中，当 `bitrate_mbps > 0` 时使用指定码率（`bitrate_mbps * 1024 * 1024`），当 `bitrate_mbps <= 0` 时使用 MPP 官方默认公式计算：`width * height / 8 * (fps / 1)`
 
 ---
 

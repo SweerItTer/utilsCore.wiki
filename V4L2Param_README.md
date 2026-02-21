@@ -11,8 +11,8 @@ V4L2 参数模块提供 V4L2 设备参数的查询、设置和控制功能，支
 | 类 | 文档 | 说明 |
 |----|------|------|
 | `ParamControl` | [V4L2Param_ParamControl.md](V4L2Param_ParamControl) | V4L2 参数控制器 |
-| `ParamProcessor` | [V4L2Param_ParamProcessor.md](V4L2Param_ParamProcessor) | 参数处理器（未完成） |
-| `ParamLogger` | [V4L2Param_ParamLogger.md](V4L2Param_ParamLogger) | 参数日志（未完成） |
+| `ParamProcessor` | [V4L2Param_ParamProcessor.md](V4L2Param_ParamProcessor) | 参数处理器 |
+| `ParamLogger` | [V4L2Param_ParamLogger.md](V4L2Param_ParamLogger) | 参数日志 |
 
 ## 功能特性
 
@@ -46,8 +46,8 @@ ParamControl param_control(camera_fd);
 auto controls = param_control.queryAllControls();
 
 for (const auto& ctrl : controls) {
-    printf("%s: range=[%d, %d], current=%d\n", 
-           ctrl.name.c_str(), ctrl.min, ctrl.max, ctrl.current_value);
+    printf("%s: range=[%d, %d], current=%d\n",
+           ctrl.name.c_str(), ctrl.min, ctrl.max, ctrl.current);
 }
 ```
 
@@ -77,12 +77,16 @@ if (param_control.getControl(V4L2_CID_BRIGHTNESS, brightness)) {
 ### 获取参数信息
 
 ```cpp
-V4L2ControlInfo info;
-if (param_control.getControlInfo(V4L2_CID_BRIGHTNESS, info)) {
-    printf("Brightness: %s\n", info.name.c_str());
-    printf("  Range: [%d, %d]\n", info.min, info.max);
-    printf("  Step: %d\n", info.step);
-    printf("  Current: %d\n", info.current_value);
+// 查询所有控制参数，然后查找特定参数
+auto controls = param_control.queryAllControls();
+for (const auto& ctrl : controls) {
+    if (ctrl.id == V4L2_CID_BRIGHTNESS) {
+        printf("Brightness: %s\n", ctrl.name.c_str());
+        printf("  Range: [%d, %d]\n", ctrl.min, ctrl.max);
+        printf("  Step: %d\n", ctrl.step);
+        printf("  Current: %d\n", ctrl.current);
+        break;
+    }
 }
 ```
 
@@ -94,14 +98,14 @@ auto old_controls = param_control.queryAllControls();
 
 // ... 一些操作，可能改变参数 ...
 
-// 检测参数变更
-param_control.refresh();
 auto new_controls = param_control.queryAllControls();
 
-auto changed_ids = param_control.diffParamInfo(old_controls);
+// 使用静态方法对比参数差异
+auto changed_controls = ParamControl::diffParamInfo(old_controls, new_controls);
 
-for (auto id : changed_ids) {
-    printf("Control %d changed\n", id);
+for (const auto& ctrl : changed_controls) {
+    printf("Control %s (id=%u) changed: current=%d\n",
+           ctrl.name.c_str(), ctrl.id, ctrl.current);
 }
 ```
 
@@ -120,8 +124,8 @@ for (auto id : changed_ids) {
 
 ## 线程安全
 
-- ParamControl 内部使用互斥锁保护参数缓存
-- 多线程访问参数控制是线程安全的
+- ParamControl 内部没有同步机制，不是线程安全的
+- 多线程访问参数控制需要外部同步
 - 参数回调在 ParamProcessor 线程中调用
 
 ## 错误处理
@@ -151,8 +155,8 @@ for (auto id : changed_ids) {
 1. **设备打开**: 必须先打开 V4L2 设备才能创建 ParamControl
 2. **参数范围**: 设置参数时确保值在有效范围内
 3. **禁用参数**: 某些参数可能被禁用，检查 flags 标志
-4. **刷新缓存**: 参数变更后调用 `refresh()` 更新缓存
-5. **线程安全**: 多线程访问时需要同步
+4. **刷新缓存**: 参数变更后需要重新调用 `queryAllControls()` 获取最新参数
+5. **线程安全**: ParamControl 不是线程安全的，多线程访问时需要外部同步
 6. **错误处理**: 检查所有函数的返回值
 7. **fd 生命周期**: ParamControl 不负责关闭 fd，调用者负责
 8. **回调线程**: 回调函数在 ParamProcessor 线程中调用，不要阻塞

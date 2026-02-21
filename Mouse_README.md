@@ -32,13 +32,19 @@ Mouse 模块提供 Linux 输入设备的鼠标事件监控功能，支持鼠标�
 ### 基本监控
 
 ```cpp
-MouseWatcher watcher();
+MouseWatcher watcher;
 
-watcher.setCallback([](const MouseWatcher::MouseEvent& event) {
-    if (event.type == MouseWatcher::MouseEvent::MOVE) {
-        printf("Mouse moved to (%d, %d)\n", event.x, event.y);
+// 注册鼠标移动事件回调
+watcher.registerHandler(
+    {MouseEventType::AxisX, MouseEventType::AxisY},
+    [](MouseEventType type, uint8_t value) {
+        if (type == MouseEventType::AxisX) {
+            printf("Mouse X movement: %d\n", static_cast<int8_t>(value));
+        } else if (type == MouseEventType::AxisY) {
+            printf("Mouse Y movement: %d\n", static_cast<int8_t>(value));
+        }
     }
-});
+);
 
 watcher.start();
 ```
@@ -46,23 +52,37 @@ watcher.start();
 ### 鼠标点击
 
 ```cpp
-watcher.setCallback([](const MouseWatcher::MouseEvent& event) {
-    if (event.type == MouseWatcher::MouseEvent::BUTTON) {
-        if (event.button == 0 && event.pressed) {
-            printf("Left button clicked at (%d, %d)\n", event.x, event.y);
+MouseWatcher watcher;
+
+// 注册鼠标按键事件回调
+watcher.registerHandler(
+    {MouseEventType::ButtonLeft, MouseEventType::ButtonRight},
+    [](MouseEventType type, uint8_t value) {
+        if (type == MouseEventType::ButtonLeft) {
+            printf("Left button: %s\n", value ? "pressed" : "released");
+        } else if (type == MouseEventType::ButtonRight) {
+            printf("Right button: %s\n", value ? "pressed" : "released");
         }
     }
-});
+);
+
+watcher.start();
 ```
 
 ### 滚轮事件
 
 ```cpp
-watcher.setCallback([](const MouseWatcher::MouseEvent& event) {
-    if (event.type == MouseWatcher::MouseEvent::WHEEL) {
-        printf("Wheel scroll: %d\n", event.delta);
+MouseWatcher watcher;
+
+// 注册滚轮事件回调
+watcher.registerHandler(
+    {MouseEventType::WheelVertical},
+    [](MouseEventType type, uint8_t value) {
+        printf("Wheel scroll: %d\n", static_cast<int8_t>(value));
     }
-});
+);
+
+watcher.start();
 ```
 
 ## 数据流

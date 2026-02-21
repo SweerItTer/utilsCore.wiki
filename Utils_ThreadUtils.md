@@ -62,17 +62,19 @@ static bool safeBindThread(std::thread& thread, int cpuCore, int retries = 3)
 - `cpuCore` (输入): CPU 核心编号（0-based）
 - `retries` (输入): 重试次数（默认 3）
 
-**返回值**: 
+**返回值**:
 - `true`: 绑定成功
 - `false`: 重试次数用尽后失败
 
-**所有权归属**: 
+**所有权归属**:
 - 不转移线程的所有权
 
 **注意事项**:
 1. 如果线程未 joinable，会等待 10ms 后重试
 2. 每次重试失败会等待 10ms
 3. 适用于可能未完全初始化的线程
+4. **控制台输出**: 成功时会输出 "Successfully bound thread to core X" 到标准输出
+5. **控制台输出**: 失败时会输出 "Failed to bind thread to core X" 到标准输出
 
 **使用例程**:
 ```cpp
@@ -82,9 +84,11 @@ std::thread t([]() {
 
 // 安全绑定到 CPU 核心 0，最多重试 3 次
 if (ThreadUtils::safeBindThread(t, 0, 3)) {
-    printf("Successfully bound thread to core 0\n");
+    // 方法内部已输出成功信息: "Successfully bound thread to core 0"
+    printf("Additional success message\n");
 } else {
-    printf("Failed to bind thread\n");
+    // 方法内部已输出失败信息: "Failed to bind thread to core 0"
+    printf("Additional failure message\n");
 }
 
 t.join();
@@ -101,29 +105,32 @@ static bool bindCurrentThreadToCore(int cpuCore)
 **参数说明**:
 - `cpuCore` (输入): CPU 核心编号（0-based）
 
-**返回值**: 
+**返回值**:
 - `true`: 绑定成功
 - `false`: 绑定失败
 
-**所有权归属**: 
+**所有权归属**:
 - 无所有权转移
 
 **注意事项**:
 1. 绑定调用线程自身
 2. 适用于主线程或已启动的线程
 3. 使用 `pthread_self()` 获取当前线程 ID
+4. **控制台输出**: 成功时会输出 "Successfully bound current thread to core X" 到标准输出
 
 **使用例程**:
 ```cpp
 // 在主线程中调用
 if (ThreadUtils::bindCurrentThreadToCore(2)) {
-    printf("Current thread bound to core 2\n");
+    // 方法内部已输出成功信息: "Successfully bound current thread to core 2"
+    printf("Additional success message\n");
 }
 
 // 在工作线程中调用
 std::thread t([]() {
     if (ThreadUtils::bindCurrentThreadToCore(1)) {
-        printf("Worker thread bound to core 1\n");
+        // 方法内部已输出成功信息: "Successfully bound current thread to core 1"
+        printf("Worker thread additional message\n");
     }
     // 工作代码
 });

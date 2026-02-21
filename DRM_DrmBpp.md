@@ -94,12 +94,12 @@ struct PlaneFormatInfo {
 
 ---
 
-## 静态方法
+## 公共方法
 
 ### calculate_bpp() - 计算 BPP
 
 ```cpp
-static uint32_t calculate_bpp(uint32_t format);
+inline uint32_t calculate_bpp(uint32_t format);
 ```
 
 **参数说明**:
@@ -107,7 +107,7 @@ static uint32_t calculate_bpp(uint32_t format);
 
 **返回值**: 每像素位数
 
-**所有权归属**: 
+**所有权归属**:
 - 无所有权转移
 
 **注意事项**:
@@ -116,7 +116,7 @@ static uint32_t calculate_bpp(uint32_t format);
 
 **使用例程**:
 ```cpp
-uint32_t bpp = DrmBpp::calculate_bpp(DRM_FORMAT_ARGB8888);
+uint32_t bpp = calculate_bpp(DRM_FORMAT_ARGB8888);
 printf("BPP: %u\n", bpp);  // 输出: 32
 ```
 
@@ -125,7 +125,7 @@ printf("BPP: %u\n", bpp);  // 输出: 32
 ### getPlaneInfo() - 获取平面信息
 
 ```cpp
-static PlaneFormatInfo getPlaneInfo(uint32_t format);
+inline PlaneFormatInfo getPlaneInfo(uint32_t format);
 ```
 
 **参数说明**:
@@ -133,7 +133,7 @@ static PlaneFormatInfo getPlaneInfo(uint32_t format);
 
 **返回值**: 平面格式信息
 
-**所有权归属**: 
+**所有权归属**:
 - 返回值由调用者持有
 
 **注意事项**:
@@ -142,7 +142,7 @@ static PlaneFormatInfo getPlaneInfo(uint32_t format);
 
 **使用例程**:
 ```cpp
-auto info = DrmBpp::getPlaneInfo(DRM_FORMAT_NV12);
+auto info = getPlaneInfo(DRM_FORMAT_NV12);
 
 printf("Planes: %zu\n", info.planeCount());
 
@@ -154,56 +154,35 @@ for (size_t i = 0; i < info.planeCount(); ++i) {
 
 ---
 
-### convertV4L2ToDrmFormat() - 转换 V4L2 到 DRM 格式
+### convertV4L2ToDrmFormat() - V4L2 到 DRM 格式转换
 
 ```cpp
-static uint32_t convertV4L2ToDrmFormat(uint32_t v4l2_format);
+inline uint32_t convertV4L2ToDrmFormat(uint32_t v4l2_fmt);
 ```
 
 **参数说明**:
-- `v4l2_format` (输入): V4L2 格式
+- `v4l2_fmt` (输入): V4L2 格式码
 
-**返回值**: DRM 格式
+**返回值**: 对应的 DRM 格式码，转换失败返回 0
 
-**所有权归属**: 
+**所有权归属**:
 - 无所有权转移
 
 **注意事项**:
-1. 转换 V4L2 格式到 DRM 格式
+1. 支持的 V4L2 格式包括：NV12, NV21, NV16, NV61, YUYV, RGB24, BGR24, XRGB32, ARGB32, ABGR32
 2. 不支持的格式返回 0
 
 **使用例程**:
 ```cpp
+// V4L2 到 DRM 格式转换
 uint32_t v4l2_fmt = V4L2_PIX_FMT_NV12;
-uint32_t drm_fmt = DrmBpp::convertV4L2ToDrmFormat(v4l2_fmt);
+uint32_t drm_fmt = convertV4L2ToDrmFormat(v4l2_fmt);
 
-printf("DRM format: 0x%x\n", drm_fmt);
-```
-
----
-
-## 典型使用场景
-
-```cpp
-static std::string getFormatName(uint32_t format);
-```
-
-**参数说明**:
-- `format` (输入): DRM 格式
-
-**返回值**: 格式名称
-
-**所有权归属**: 
-- 返回字符串由调用者持有
-
-**注意事项**:
-1. 返回格式的字符串名称
-2. 不支持的格式返回 "UNKNOWN"
-
-**使用例程**:
-```cpp
-std::string name = DrmBpp::getFormatName(DRM_FORMAT_ARGB8888);
-printf("Format name: %s\n", name.c_str());  // 输出: ARGB8888
+if (drm_fmt != 0) {
+    printf("DRM format: 0x%x\n", drm_fmt);
+} else {
+    printf("Unsupported format\n");
+}
 ```
 
 ---
@@ -252,9 +231,11 @@ for (size_t i = 0; i < info.planeCount(); ++i) {
 ```cpp
 // V4L2 到 DRM
 uint32_t v4l2_fmt = V4L2_PIX_FMT_NV12;
-uint32_t drm_fmt = DrmBpp::convertV4L2ToDrmFormat(v4l2_fmt);
+uint32_t drm_fmt = convertV4L2ToDrmFormat(v4l2_fmt);
 
-printf("DRM format: 0x%x\n", drm_fmt);
+if (drm_fmt != 0) {
+    printf("DRM format: 0x%x\n", drm_fmt);
+}
 ```
 
 ---
